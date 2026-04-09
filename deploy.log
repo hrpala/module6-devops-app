@@ -1,0 +1,418 @@
+=== STARTING DEPLOYMENT ===
+Thu Apr  2 14:52:27 CDT 2026
+=== CHECKING PREREQUISITES ===
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libjq1 libonig5
+The following NEW packages will be installed:
+  jq libjq1 libonig5
+0 upgraded, 3 newly installed, 0 to remove and 214 not upgraded.
+Need to get 379 kB of archives.
+After this operation, 1125 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 libonig5 amd64 6.9.9-1build1 [172 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.1 [141 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.1 [65.7 kB]
+Fetched 379 kB in 2s (253 kB/s)
+Selecting previously unselected package libonig5:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 40794 files and directories currently installed.)
+Preparing to unpack .../libonig5_6.9.9-1build1_amd64.deb ...
+Unpacking libonig5:amd64 (6.9.9-1build1) ...
+Selecting previously unselected package libjq1:amd64.
+Preparing to unpack .../libjq1_1.7.1-3ubuntu0.24.04.1_amd64.deb ...
+Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.1) ...
+Selecting previously unselected package jq.
+Preparing to unpack .../jq_1.7.1-3ubuntu0.24.04.1_amd64.deb ...
+Unpacking jq (1.7.1-3ubuntu0.24.04.1) ...
+Setting up libonig5:amd64 (6.9.9-1build1) ...
+Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.1) ...
+Setting up jq (1.7.1-3ubuntu0.24.04.1) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.3) ...
+=== CHECKING COMPOSE FILE ===
+=== CLEANING OLD CONTAINERS ===
+=== BUILDING AND STARTING ===
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [studentportfolio internal] load build definition from Dockerfile
+#2 transferring dockerfile: 207B 0.0s done
+#2 DONE 0.1s
+
+#3 [backend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 434B 0.0s done
+#3 DONE 0.1s
+
+#4 [studentportfolio internal] load metadata for docker.io/library/nginx:alpine
+#4 DONE 0.2s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.10-slim
+#5 ...
+
+#6 [studentportfolio internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [studentportfolio internal] load build context
+#7 transferring context: 212B 0.0s done
+#7 DONE 0.0s
+
+#8 [studentportfolio 1/2] FROM docker.io/library/nginx:alpine@sha256:f46cb72c7df02710e693e863a983ac42f6a9579058a59a35f1ae36c9958e4ce0
+#8 resolve docker.io/library/nginx:alpine@sha256:f46cb72c7df02710e693e863a983ac42f6a9579058a59a35f1ae36c9958e4ce0 0.1s done
+#8 DONE 0.1s
+
+#9 [studentportfolio 2/2] COPY . /usr/share/nginx/html
+#9 CACHED
+
+#10 [studentportfolio] exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:96426bed586b09151c67906857e1228ad6d9db0223ad3908ea54729faaee1488 done
+#10 exporting config sha256:6be54f3f8df19d369f0a92c573b370311835ef90215a87fa507ccae8d7899559 done
+#10 exporting attestation manifest sha256:efba2ea0d0f1377cb16c3cbfd8b4ca38c4cad9107abd859b43b7344ddab78432
+#10 exporting attestation manifest sha256:efba2ea0d0f1377cb16c3cbfd8b4ca38c4cad9107abd859b43b7344ddab78432 0.1s done
+#10 exporting manifest list sha256:baa5079166d70983a590c430e7db56901a72d513f5b647901d1a5aa677637bae 0.0s done
+#10 naming to docker.io/library/module5-studentportfolio:latest 0.0s done
+#10 unpacking to docker.io/library/module5-studentportfolio:latest 0.0s done
+#10 DONE 0.3s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.10-slim
+#5 ...
+
+#11 [studentportfolio] resolving provenance for metadata file
+#11 DONE 0.0s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.10-slim
+#5 DONE 2.0s
+
+#12 [backend internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [backend internal] load build context
+#13 transferring context: 318B done
+#13 DONE 0.0s
+
+#14 [backend 1/6] FROM docker.io/library/python:3.10-slim@sha256:4ba18b066cee17f2696cf9a2ba564d7d5eb05a91d6a949326780aa7c6912160d
+#14 resolve docker.io/library/python:3.10-slim@sha256:4ba18b066cee17f2696cf9a2ba564d7d5eb05a91d6a949326780aa7c6912160d 0.1s done
+#14 DONE 0.1s
+
+#15 [backend 3/6] COPY requirements.txt /app/
+#15 CACHED
+
+#16 [backend 4/6] RUN pip install --upgrade pip
+#16 CACHED
+
+#17 [backend 5/6] RUN pip install -r requirements.txt
+#17 CACHED
+
+#18 [backend 2/6] WORKDIR /app
+#18 CACHED
+
+#19 [backend 6/6] COPY . /app/
+#19 CACHED
+
+#20 [backend] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:8130309ba68b72c002905de80e98adb2bbb7751a57498c4db86a7ee586f719e0 done
+#20 exporting config sha256:6ebcbe617af307d5bd4a63f017f9c1f0f0d00b5d9cb607ebe0630c1fac20235b done
+#20 exporting attestation manifest sha256:a1e3da8180fcacd16cb8b2e649b65198d07a0bc7ebe002c17fdc29610ed72484 0.1s done
+#20 exporting manifest list sha256:bfd17cf661960ed24af73211daab191f48e33ce51800b579e28133079726bd26
+#20 exporting manifest list sha256:bfd17cf661960ed24af73211daab191f48e33ce51800b579e28133079726bd26 0.0s done
+#20 naming to docker.io/library/module5-backend:latest done
+#20 unpacking to docker.io/library/module5-backend:latest 0.0s done
+#20 DONE 0.3s
+
+#21 [backend] resolving provenance for metadata file
+#21 DONE 0.0s
+ module5-studentportfolio  Built
+ module5-backend  Built
+ Network module5_default  Creating
+ Network module5_default  Created
+ Container module5-mongo-1  Creating
+ Container module5-mongo-1  Created
+ Container module5-backend-1  Creating
+ Container module5-backend-1  Created
+ Container module5-studentportfolio-1  Creating
+ Container module5-studentportfolio-1  Created
+ Container module5-mongo-1  Starting
+ Container module5-mongo-1  Started
+ Container module5-backend-1  Starting
+ Container module5-backend-1  Started
+ Container module5-studentportfolio-1  Starting
+ Container module5-studentportfolio-1  Started
+=== WAITING FOR STARTUP ===
+=== DOCKER IMAGES ===
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                                                                                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+gcr.io/k8s-minikube/kicbase:v0.0.50                                                                   b97074569ae9       1.94GB          545MB        
+gcr.io/k8s-minikube/kicbase@sha256:eb4fec00e8ad70adf8e6436f195cc429825ffb85f95afcdb5d8d9deb576f3e93   eb4fec00e8ad       1.94GB          545MB   U    
+module5-backend:latest                                                                                bfd17cf66196        243MB         60.2MB   U    
+module5-studentportfolio:latest                                                                       baa5079166d7       92.7MB           26MB   U    
+module5part3-backend:latest                                                                           439055fc6343        243MB         60.2MB   U    
+module5part3-studentportfolio:latest                                                                  7bb297e8303f       92.7MB           26MB   U    
+module5part3-transactions:latest                                                                      6e76c5f5c0a5        235MB         53.4MB   U    
+mongo:6                                                                                               03cda579c8ca       1.06GB          270MB   U    
+mongo:latest                                                                                          eea850633519        1.3GB          338MB   U    
+nginx:alpine                                                                                          f46cb72c7df0       92.6MB           26MB   U    
+postgres:16                                                                                           2586e2a95d1c        636MB          160MB   U    
+=== RUNNING CONTAINERS ===
+CONTAINER ID   IMAGE                                 COMMAND                  CREATED          STATUS          PORTS                                                                                                                                  NAMES
+7479629a5828   module5-studentportfolio              "/docker-entrypoint.…"   12 seconds ago   Up 10 seconds   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp                                                                                                module5-studentportfolio-1
+6578920bf5de   module5-backend                       "python app.py"          12 seconds ago   Up 11 seconds   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp                                                                                            module5-backend-1
+91e972f9ec59   mongo:latest                          "docker-entrypoint.s…"   13 seconds ago   Up 11 seconds   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp                                                                                        module5-mongo-1
+28b8fcbad1ff   gcr.io/k8s-minikube/kicbase:v0.0.50   "/usr/local/bin/entr…"   24 hours ago     Up 12 minutes   127.0.0.1:49385->22/tcp, 127.0.0.1:49383->2376/tcp, 127.0.0.1:49384->5000/tcp, 127.0.0.1:49382->8443/tcp, 127.0.0.1:49381->32443/tcp   minikube
+3895451af40f   postgres:16                           "docker-entrypoint.s…"   6 days ago       Up 13 minutes   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp                                                                                            postgres-db
+dfb28b5684f4   mongo:6                               "docker-entrypoint.s…"   3 weeks ago      Up 13 minutes   27017/tcp                                                                                                                              module5part3-mongo-1
+=== HEALTH CHECK ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  5694    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Server: nginx/1.29.6
+Date: Thu, 02 Apr 2026 19:53:01 GMT
+Content-Type: text/html
+Content-Length: 5694
+Last-Modified: Wed, 11 Mar 2026 21:00:08 GMT
+Connection: keep-alive
+ETag: "69b1d7d8-163e"
+Accept-Ranges: bytes
+
+=== FINDING NGINX CONTAINER ===
+NGINX CONTAINER: 
+=== INSPECTING NGINX ===
+invalid container name or ID: value is empty
+=== STARTING DEPLOYMENT ===
+Thu Apr  2 14:55:15 CDT 2026
+=== CHECKING PREREQUISITES ===
+=== CHECKING COMPOSE FILE ===
+=== CLEANING OLD CONTAINERS ===
+ Container module5-studentportfolio-1  Stopping
+ Container module5-studentportfolio-1  Stopped
+ Container module5-studentportfolio-1  Removing
+ Container module5-studentportfolio-1  Removed
+ Container module5-backend-1  Stopping
+ Container module5-backend-1  Stopped
+ Container module5-backend-1  Removing
+ Container module5-backend-1  Removed
+ Container module5-mongo-1  Stopping
+ Container module5-mongo-1  Stopped
+ Container module5-mongo-1  Removing
+ Container module5-mongo-1  Removed
+ Network module5_default  Removing
+ Network module5_default  Removed
+=== BUILDING AND STARTING ===
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 434B 0.0s done
+#2 DONE 0.0s
+
+#3 [studentportfolio internal] load build definition from Dockerfile
+#3 transferring dockerfile: 207B 0.0s done
+#3 DONE 0.0s
+
+#4 [studentportfolio internal] load metadata for docker.io/library/nginx:alpine
+#4 DONE 0.1s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.10-slim
+#5 ...
+
+#6 [studentportfolio internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [studentportfolio internal] load build context
+#7 transferring context: 212B done
+#7 DONE 0.0s
+
+#8 [studentportfolio 1/2] FROM docker.io/library/nginx:alpine@sha256:f46cb72c7df02710e693e863a983ac42f6a9579058a59a35f1ae36c9958e4ce0
+#8 resolve docker.io/library/nginx:alpine@sha256:f46cb72c7df02710e693e863a983ac42f6a9579058a59a35f1ae36c9958e4ce0 0.0s done
+#8 DONE 0.1s
+
+#9 [studentportfolio 2/2] COPY . /usr/share/nginx/html
+#9 CACHED
+
+#10 [studentportfolio] exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:96426bed586b09151c67906857e1228ad6d9db0223ad3908ea54729faaee1488 done
+#10 exporting config sha256:6be54f3f8df19d369f0a92c573b370311835ef90215a87fa507ccae8d7899559 done
+#10 exporting attestation manifest sha256:ea901d0298d0b0d5e1b173ab3be7ef882f073a5a47c1ed40527d689bc609241a 0.0s done
+#10 exporting manifest list sha256:2b9d7c75597c6b10ef493cac0e1127fe15b80692f0d8c78e7a1d67add5fc61a9 0.0s done
+#10 naming to docker.io/library/module5-studentportfolio:latest done
+#10 unpacking to docker.io/library/module5-studentportfolio:latest 0.0s done
+#10 DONE 0.2s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.10-slim
+#5 DONE 0.5s
+
+#11 [studentportfolio] resolving provenance for metadata file
+#11 DONE 0.0s
+
+#12 [backend internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [backend internal] load build context
+#13 transferring context: 318B done
+#13 DONE 0.0s
+
+#14 [backend 1/6] FROM docker.io/library/python:3.10-slim@sha256:4ba18b066cee17f2696cf9a2ba564d7d5eb05a91d6a949326780aa7c6912160d
+#14 resolve docker.io/library/python:3.10-slim@sha256:4ba18b066cee17f2696cf9a2ba564d7d5eb05a91d6a949326780aa7c6912160d 0.0s done
+#14 DONE 0.0s
+
+#15 [backend 2/6] WORKDIR /app
+#15 CACHED
+
+#16 [backend 3/6] COPY requirements.txt /app/
+#16 CACHED
+
+#17 [backend 4/6] RUN pip install --upgrade pip
+#17 CACHED
+
+#18 [backend 5/6] RUN pip install -r requirements.txt
+#18 CACHED
+
+#19 [backend 6/6] COPY . /app/
+#19 CACHED
+
+#20 [backend] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:8130309ba68b72c002905de80e98adb2bbb7751a57498c4db86a7ee586f719e0 done
+#20 exporting config sha256:6ebcbe617af307d5bd4a63f017f9c1f0f0d00b5d9cb607ebe0630c1fac20235b done
+#20 exporting attestation manifest sha256:e8af8724eccd20929fd6aaabc71c7b81d100fb5520213f8bf8131bd0152f7f06 0.0s done
+#20 exporting manifest list sha256:e6e7272b13ee837e0d163c31595a1f7ed33c58ff8916eb781c8f62b5ad804948 0.0s done
+#20 naming to docker.io/library/module5-backend:latest
+#20 naming to docker.io/library/module5-backend:latest done
+#20 unpacking to docker.io/library/module5-backend:latest 0.0s done
+#20 DONE 0.2s
+
+#21 [backend] resolving provenance for metadata file
+#21 DONE 0.0s
+ module5-backend  Built
+ module5-studentportfolio  Built
+ Network module5_default  Creating
+ Network module5_default  Created
+ Container module5-mongo-1  Creating
+ Container module5-mongo-1  Created
+ Container module5-backend-1  Creating
+ Container module5-backend-1  Created
+ Container module5-studentportfolio-1  Creating
+ Container module5-studentportfolio-1  Created
+ Container module5-mongo-1  Starting
+ Container module5-mongo-1  Started
+ Container module5-backend-1  Starting
+ Container module5-backend-1  Started
+ Container module5-studentportfolio-1  Starting
+ Container module5-studentportfolio-1  Started
+=== WAITING FOR STARTUP ===
+=== DOCKER IMAGES ===
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                                                                                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+gcr.io/k8s-minikube/kicbase:v0.0.50                                                                   b97074569ae9       1.94GB          545MB        
+gcr.io/k8s-minikube/kicbase@sha256:eb4fec00e8ad70adf8e6436f195cc429825ffb85f95afcdb5d8d9deb576f3e93   eb4fec00e8ad       1.94GB          545MB   U    
+module5-backend:latest                                                                                e6e7272b13ee        243MB         60.2MB   U    
+module5-studentportfolio:latest                                                                       2b9d7c75597c       92.7MB           26MB   U    
+module5part3-backend:latest                                                                           439055fc6343        243MB         60.2MB   U    
+module5part3-studentportfolio:latest                                                                  7bb297e8303f       92.7MB           26MB   U    
+module5part3-transactions:latest                                                                      6e76c5f5c0a5        235MB         53.4MB   U    
+mongo:6                                                                                               03cda579c8ca       1.06GB          270MB   U    
+mongo:latest                                                                                          eea850633519        1.3GB          338MB   U    
+nginx:alpine                                                                                          f46cb72c7df0       92.6MB           26MB   U    
+postgres:16                                                                                           2586e2a95d1c        636MB          160MB   U    
+=== RUNNING CONTAINERS ===
+CONTAINER ID   IMAGE                                 COMMAND                  CREATED          STATUS          PORTS                                                                                                                                  NAMES
+1c2bb4e67c16   module5-studentportfolio              "/docker-entrypoint.…"   12 seconds ago   Up 10 seconds   0.0.0.0:3000->80/tcp, [::]:3000->80/tcp                                                                                                module5-studentportfolio-1
+27e2dc144562   module5-backend                       "python app.py"          12 seconds ago   Up 10 seconds   0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp                                                                                            module5-backend-1
+839cf05bd8c0   mongo:latest                          "docker-entrypoint.s…"   13 seconds ago   Up 11 seconds   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp                                                                                        module5-mongo-1
+28b8fcbad1ff   gcr.io/k8s-minikube/kicbase:v0.0.50   "/usr/local/bin/entr…"   24 hours ago     Up 15 minutes   127.0.0.1:49385->22/tcp, 127.0.0.1:49383->2376/tcp, 127.0.0.1:49384->5000/tcp, 127.0.0.1:49382->8443/tcp, 127.0.0.1:49381->32443/tcp   minikube
+3895451af40f   postgres:16                           "docker-entrypoint.s…"   6 days ago       Up 16 minutes   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp                                                                                            postgres-db
+dfb28b5684f4   mongo:6                               "docker-entrypoint.s…"   3 weeks ago      Up 16 minutes   27017/tcp                                                                                                                              module5part3-mongo-1
+=== HEALTH CHECK ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  5694    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Server: nginx/1.29.6
+Date: Thu, 02 Apr 2026 19:55:32 GMT
+Content-Type: text/html
+Content-Length: 5694
+Last-Modified: Wed, 11 Mar 2026 21:00:08 GMT
+Connection: keep-alive
+ETag: "69b1d7d8-163e"
+Accept-Ranges: bytes
+
+=== FINDING NGINX CONTAINER ===
+NGINX CONTAINER: 1c2bb4e67c16
+=== INSPECTING NGINX ===
+=== EXTRACTING DATA ===
+RepoTags:
+null
+Created:
+"2026-04-02T19:55:20.348970683Z"
+OS:
+null
+Config:
+{
+  "Hostname": "1c2bb4e67c16",
+  "Domainname": "",
+  "User": "",
+  "AttachStdin": false,
+  "AttachStdout": true,
+  "AttachStderr": true,
+  "ExposedPorts": {
+    "80/tcp": {}
+  },
+  "Tty": false,
+  "OpenStdin": false,
+  "StdinOnce": false,
+  "Env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "NGINX_VERSION=1.29.6",
+    "PKG_RELEASE=1",
+    "DYNPKG_RELEASE=1",
+    "NJS_VERSION=0.9.6",
+    "NJS_RELEASE=1",
+    "ACME_VERSION=0.3.1"
+  ],
+  "Cmd": [
+    "nginx",
+    "-g",
+    "daemon off;"
+  ],
+  "Image": "module5-studentportfolio",
+  "Volumes": null,
+  "WorkingDir": "/",
+  "Entrypoint": [
+    "/docker-entrypoint.sh"
+  ],
+  "OnBuild": null,
+  "Labels": {
+    "com.docker.compose.config-hash": "80147899b463197dcfd719c78450e77c1fa55a4aa54a77853b616779d5b16700",
+    "com.docker.compose.container-number": "1",
+    "com.docker.compose.depends_on": "backend:service_started:false",
+    "com.docker.compose.image": "sha256:2b9d7c75597c6b10ef493cac0e1127fe15b80692f0d8c78e7a1d67add5fc61a9",
+    "com.docker.compose.oneoff": "False",
+    "com.docker.compose.project": "module5",
+    "com.docker.compose.project.config_files": "/home/hrithik/module6/module5/docker-compose.yml",
+    "com.docker.compose.project.working_dir": "/home/hrithik/module6/module5",
+    "com.docker.compose.service": "studentportfolio",
+    "com.docker.compose.version": "2.40.3",
+    "desktop.docker.io/wsl-distro": "Ubuntu",
+    "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+  },
+  "StopSignal": "SIGQUIT",
+  "StopTimeout": 1
+}
+ExposedPorts:
+{
+  "80/tcp": {}
+}
+=== DONE ===
+Thu Apr  2 14:55:32 CDT 2026
