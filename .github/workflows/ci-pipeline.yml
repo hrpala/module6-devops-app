@@ -1,0 +1,40 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source repo
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.CR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Build backend image
+        run: docker build -t ghcr.io/${{ github.repository }}/backend:${{ github.sha }} ./banking-backend
+
+      - name: Push backend image
+        run: docker push ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+
+      - name: Clone gitops repo
+        run: |
+          git clone https://x-access-token:${{ secrets.GITOPS_PAT }}@github.com/${{ secrets.GITOPS_REPO }} gitops-repo
+
+      - name: Update backend image tag in gitops repo
+        run: |
+          sed -i "s|image:.*|image: ghcr.io/${{ github.repository }}/backend:${{ github.sha }}|g" gitops-repo/k8s/backend-deployment.yaml
+
+      - name: Commit and push to gitops repo
+        run: |
+          cd gitops-repo
+          git config user.name "hrpala"
+          git config user.email "hrithikpala@hotmail.com"
+          git add .
+          git commit -m "Update backend image to ${{ github.sha }}" || echo "No changes to commit"
+          git push
